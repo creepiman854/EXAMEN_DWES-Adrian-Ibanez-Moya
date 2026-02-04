@@ -11,3 +11,11 @@ def auth():
         return redirect(url_for("users.login_form"))
     
     return render_template("auth.html", title="VISTA ADMIN")
+
+@auth_route.route("/auth/token")
+def auth_token():
+    token = session.get("admin_token")
+    if not token:
+        return redirect(url_for("users.login_form"))
+    
+    return render_template("token.html", title="VISTA TOKEN")

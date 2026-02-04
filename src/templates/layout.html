@@ -9,8 +9,14 @@
 </head>
 <body>
     <header>
-        {% if session.get("admin_token") %}
+        {% if session.get("urol") == "ADMIN" %}
+        {% if title == "VISTA ADMIN" %}
+            <a href="{{ url_for('auth.auth_token') }}">Vista de token</a>
             <a href="{{ url_for('users.logout') }}">Cerrar sesión</a>
+        {% else %}
+            <a href="{{ url_for('auth.auth') }}">Vista de admin</a>
+            <a href="{{ url_for('users.logout') }}">Cerrar sesión</a>
+        {% endif %}
         {% else %}
             {% if title == "Dashboard" %}
                 <a href="{{ url_for('users.about') }}">Sobre nosotros</a>
