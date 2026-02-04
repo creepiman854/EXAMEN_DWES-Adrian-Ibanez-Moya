@@ -1,0 +1,19 @@
+{% extends 'layout.html' %}
+
+{% block body %}
+    <h1>Bienvenido {{ session.get("uname").capitalize() }}</h1>
+
+    <div>
+        <h2>Favoritos</h2>
+        <div class="favs">
+            {% for fav in data %}
+                <img src="{{ fav['char_image'] }}" alt="Imagen">
+                <div>
+                    <span>{{ fav['char_name'] }}</span>
+                    <span>{{ fav['char_species'] }}</span>
+                    <span>{{ fav['char_status'] }}</span>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}

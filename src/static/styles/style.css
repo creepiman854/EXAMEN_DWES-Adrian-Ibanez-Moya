@@ -1,0 +1,15 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.favs {
+  display: flex;
+  flex-direction: column;
+  height: 200px;
+  width: 200px;
+}
+.favs img {
+  object-fit: cover;
+}/*# sourceMappingURL=style.css.map */

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}">
+</head>
+<body>
+    <header>
+        {% if session.get("admin_token") %}
+            <a href="{{ url_for('users.logout') }}">Cerrar sesión</a>
+        {% else %}
+            {% if title == "Dashboard" %}
+                <a href="{{ url_for('users.about') }}">Sobre nosotros</a>
+                <a href="{{ url_for('users.logout') }}">Cerrar sesión</a>
+
+            {% elif title == "Sobre nosotros" %}
+                <a href="{{ url_for('users.dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('users.logout') }}">Cerrar sesión</a>
+
+            {% elif title == "Inicio de sesión" %}
+                <a href="{{ url_for('users.register_form') }}">Registrarse</a>
+
+            {% elif title == "Registro" %}
+                <a href="{{ url_for('users.login_form') }}">Iniciar sesión</a>
+
+            {% else %}
+                <a href="{{ url_for('index') }}">Inicio</a>
+
+            {% endif %}
+        {% endif %}
+        
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories = true)  %}
+        {% if messages %}
+            {% for categorie, message in messages %}
+                <span><strong>{{ categorie }}: </strong>{{ message }}</span>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    
+    {% block body %} 
+    {% endblock %}
+</body>
+</html>

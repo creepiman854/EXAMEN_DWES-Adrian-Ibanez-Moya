@@ -1,0 +1,11 @@
+{% extends 'layout.html' %}
+
+{% block body %}
+    <form action="{{ url_for('users.register_submit') }}" method="post">
+        <input type="text" name="name" placeholder="Nombre">
+        <input type="email" name="email" placeholder="Correo electrónico">
+        <input type="password" name="password" placeholder="Contraseña">
+        <input type="password" name="confirm_password" placeholder="Confirmar contraseña">
+        <button type="submit">Registrarse</button>
+    </form>
+{% endblock %}

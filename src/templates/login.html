@@ -1,0 +1,9 @@
+{% extends 'layout.html' %}
+
+{% block body %}
+    <form action="{{ url_for('users.login_submit') }}" method="post">
+        <input type="email" name="email" placeholder="Correo electrónico">
+        <input type="password" name="password" placeholder="Contraseña">
+        <button type="submit">Acceder</button>
+    </form>
+{% endblock %}
